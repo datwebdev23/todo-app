@@ -36,3 +36,34 @@ addBtn.addEventListener("click", function(){
     todoInput.value = "";
 
 });
+
+console.log(localStorage.setItem("test", "Hello"));
+console.log(localStorage.getItem("test"));
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+tasks.forEach(function(task){
+    createTask(task);
+});
+
+addBtn.addEventListener("click", function(){
+
+    let task = todoInput.value;
+
+    console.log(task);
+
+    if(task.trim()=== ""){
+        alert("Please enter a task.");
+        return;
+    }
+
+    tasks.push(task);
+
+    localStorage.setItem(
+        "tasks",
+        JSON.stringify(tasks)
+    );
+
+    console.log(localStorage.getItem("tasks"));
+
+});
